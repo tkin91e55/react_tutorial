@@ -89,8 +89,9 @@ function App () {
 
   function History() {
 
-    function JumpTo (evt) {
-      let value = parseInt(evt.target.getAttribute('value'))
+    function JumpTo (key) {
+      // let value = parseInt(evt.target.getAttribute('value'))
+      let value = parseInt(key)
       console.log(`JumpTo() with ${value}`)
       set_cur_move(value)
       set_states(hist_states[value])
@@ -102,7 +103,7 @@ function App () {
       return hist_states.map((states,index) => {
         if (states && index<=cur_move) {
           return <li key={index}>
-            <button onClick={JumpTo} value={index}>
+            <button onClick={()=>{JumpTo(index)}}>
               { index==0 ? 'Reset' : `Jump to state ${index}`}
             </button>
             </li>
